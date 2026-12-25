@@ -163,9 +163,9 @@ function render(){
  const maxXP=allWeeks.reduce((a,w)=>a+w.xp,0)+PHASES.reduce((a,p)=>a+p.milestone.xp,0);
  const P=Math.min(X/maxXP*100,100);
  document.getElementById("app").innerHTML=`
+ <a href="index.html" class="nav-back">← HUB MENU</a>
  <div class="header">
   <div class="header-row">
-        <a href="index.html" class="nav-back">← HUB MENU</a>
    <div><div class="wordmark">PYTHON → BACKEND → CLOUD</div><div class="wordmark-sub">Mingma's Technical Career Quest · 24 Weeks</div></div>
    <div class="level-plate"><div class="level-name">${L.icon} ${L.title}</div><div class="level-xp">${X.toLocaleString()} XP</div></div>
   </div>
