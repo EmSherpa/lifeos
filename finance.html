@@ -1,299 +1,9 @@
 <!doctype html>
-<<<<<<< HEAD
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#f5f4ef">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="default">
-<link rel="manifest" href="./manifest.webmanifest">
-<link rel="icon" href="./icon.svg" type="image/svg+xml">
-<title>CoinQuest — My Money</title>
-<style>
-:root{--bg:#f5f4ef;--paper:#fffefa;--ink:#20251f;--muted:#858b80;--line:#e9e8df;--green:#244b3b;--green2:#dce9df;--lime:#d9ef9b;--red:#b85c4c;--redbg:#f7e8e4;--shadow:0 12px 35px rgba(35,48,37,.07);--radius:22px}
-*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-html{scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
-button,input,select{font:inherit}
-button{cursor:pointer}
-.app{max-width:520px;min-height:100dvh;margin:auto;padding:0 18px calc(105px + env(safe-area-inset-bottom))}
-.top{display:flex;align-items:center;justify-content:space-between;padding:24px 2px 18px}
-.brand{display:flex;align-items:center;gap:10px;font-weight:750;letter-spacing:-.04em;font-size:20px}
-.mark{width:34px;height:34px;border-radius:12px;background:var(--green);color:var(--lime);display:grid;place-items:center;font-size:18px}
-.eyebrow{font-size:11px;text-transform:uppercase;letter-spacing:.13em;color:var(--muted);font-weight:700}
-.iconbtn{border:1px solid var(--line);background:var(--paper);width:42px;height:42px;border-radius:14px;color:var(--green);font-size:18px}
-.screen{display:none;animation:rise .22s ease}.screen.active{display:block}
-@keyframes rise{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:none}}
-h1{font-size:29px;line-height:1.1;letter-spacing:-.055em;margin:5px 0 18px}
-h2{font-size:17px;letter-spacing:-.025em;margin:0}
-h3{font-size:14px;margin:0}
-.sub{color:var(--muted);font-size:13px}
-.hero{background:var(--green);color:white;border-radius:27px;padding:22px 21px 20px;box-shadow:var(--shadow);position:relative;overflow:hidden}
-.hero:after{content:"";position:absolute;width:180px;height:180px;border:1px solid rgba(255,255,255,.12);border-radius:50%;right:-65px;top:-95px;box-shadow:0 0 0 24px rgba(255,255,255,.035),0 0 0 50px rgba(255,255,255,.025)}
-.hero .eyebrow{color:#c4d6c9}
-.balance{font-size:35px;font-weight:750;letter-spacing:-.06em;margin:5px 0 17px;font-variant-numeric:tabular-nums}
-.herofoot{display:flex;gap:24px;border-top:1px solid rgba(255,255,255,.17);padding-top:14px}
-.herofoot .val{font-weight:700;margin-top:3px;font-variant-numeric:tabular-nums}
-.herofoot .eyebrow{font-size:10px}
-.grid2{display:grid;grid-template-columns:1fr 1fr;gap:11px;margin:13px 0}
-.metric,.panel{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);padding:16px}
-.metric .num{font-size:20px;font-weight:750;letter-spacing:-.04em;margin:7px 0 2px;font-variant-numeric:tabular-nums}
-.green{color:var(--green)}.red{color:var(--red)}
-.sectionhead{display:flex;align-items:center;justify-content:space-between;margin:23px 2px 11px}
-.textbtn{border:0;background:none;color:var(--green);font-size:12px;font-weight:750;padding:6px}
-.pots{display:grid;gap:9px}
-.pot{display:flex;align-items:center;gap:12px;padding:13px;background:var(--paper);border:1px solid var(--line);border-radius:17px}
-.poticon{width:39px;height:39px;border-radius:13px;background:#edf1e9;display:grid;place-items:center;font-size:18px}
-.potmain{flex:1;min-width:0}.potname{font-weight:700;font-size:13px}.potdesc{font-size:11px;color:var(--muted);margin-top:2px}
-.potamt{font-size:14px;font-weight:750;font-variant-numeric:tabular-nums}
-.track{height:6px;border-radius:20px;background:#eeeee7;overflow:hidden;margin-top:8px}
-.track span{display:block;height:100%;background:#7d9e77;border-radius:20px}
-.activity{display:grid;gap:0}
-.tx{display:flex;align-items:center;gap:12px;padding:13px 2px;border-bottom:1px solid var(--line)}
-.tx:last-child{border-bottom:0}
-.txicon{width:39px;height:39px;border-radius:14px;background:#f0f1e9;display:grid;place-items:center;font-size:17px}
-.txbody{flex:1;min-width:0}.txname{font-weight:700;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.txmeta{font-size:11px;color:var(--muted);margin-top:2px}
-.txamount{font-weight:750;font-size:13px;font-variant-numeric:tabular-nums}
-.income{color:var(--green)}.expense{color:var(--red)}
-.empty{padding:28px 10px;text-align:center;color:var(--muted);font-size:13px}
-.primary{border:0;background:var(--green);color:white;border-radius:15px;padding:14px 17px;font-weight:750;min-height:49px}
-.secondary{border:1px solid var(--line);background:var(--paper);color:var(--ink);border-radius:14px;padding:12px 15px;font-weight:650}
-.full{width:100%}
-.nav{position:fixed;z-index:5;bottom:0;left:50%;transform:translateX(-50%);width:min(520px,100%);padding:9px 12px calc(9px + env(safe-area-inset-bottom));display:flex;align-items:center;justify-content:space-around;background:rgba(255,254,250,.93);backdrop-filter:blur(18px);border-top:1px solid var(--line)}
-.nav button{border:0;background:none;color:#92978e;display:grid;gap:3px;justify-items:center;font-size:10px;font-weight:650;min-width:52px;padding:5px}
-.nav button span{font-size:19px;line-height:1.1}.nav button.active{color:var(--green)}
-.nav .add{width:49px;height:49px;border-radius:17px;background:var(--lime);color:var(--green);font-size:25px;margin-top:-20px;box-shadow:0 5px 16px rgba(36,75,59,.16)}
-.pagehead{display:flex;align-items:center;justify-content:space-between;margin:5px 0 18px}
-.field{display:grid;gap:6px;margin:12px 0}.field label{font-size:12px;color:var(--muted);font-weight:700}
-input,select{width:100%;border:1px solid var(--line);background:#fffefa;color:var(--ink);padding:13px 14px;border-radius:13px;outline:none;min-height:48px}
-input:focus,select:focus{border-color:#8ca58b;box-shadow:0 0 0 3px rgba(124,158,119,.13)}
-.segment{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;background:#ecece4;padding:5px;border-radius:14px}
-.segment button{border:0;background:transparent;color:var(--muted);padding:10px 4px;border-radius:10px;font-size:12px;font-weight:750}
-.segment button.on{background:var(--paper);color:var(--green);box-shadow:0 2px 8px rgba(0,0,0,.05)}
-.formpanel{background:var(--paper);border:1px solid var(--line);border-radius:22px;padding:17px;margin-bottom:12px}
-.notice{padding:13px 14px;background:#edf2e9;border-radius:14px;color:#47634a;font-size:12px;line-height:1.5}
-.goal{padding:15px 0;border-bottom:1px solid var(--line)}.goal:last-child{border:0}
-.goalrow{display:flex;justify-content:space-between;align-items:center;gap:8px}.goalname{font-weight:750;font-size:13px}.goalamt{font-weight:750;font-size:12px}
-.goalmeta{display:flex;justify-content:space-between;color:var(--muted);font-size:11px;margin-top:7px}
-.filters{display:flex;gap:7px;overflow:auto;padding:1px 0 8px}.chip{white-space:nowrap;border:1px solid var(--line);background:var(--paper);color:var(--muted);padding:8px 12px;border-radius:30px;font-size:11px;font-weight:700}.chip.on{background:var(--green);border-color:var(--green);color:white}
-.settingrow{display:flex;justify-content:space-between;align-items:center;padding:13px 0;border-bottom:1px solid var(--line);gap:12px}.settingrow:last-child{border:0}
-.settingrow strong{font-size:13px}.settingrow small{display:block;color:var(--muted);font-size:11px;margin-top:3px}
-.modalback{position:fixed;inset:0;background:rgba(24,31,25,.42);z-index:10;display:none;align-items:flex-end;justify-content:center;padding:12px}
-.modalback.show{display:flex}.modal{width:min(520px,100%);max-height:92dvh;overflow:auto;background:var(--bg);border-radius:25px 25px 19px 19px;padding:18px 18px calc(18px + env(safe-area-inset-bottom));box-shadow:0 20px 70px rgba(0,0,0,.2)}
-.modalhead{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}.close{border:0;background:#e9e9e0;border-radius:50%;width:34px;height:34px;font-size:18px}
-.toast{position:fixed;z-index:20;bottom:95px;left:50%;transform:translate(-50%,15px);opacity:0;pointer-events:none;background:#202a22;color:white;padding:11px 16px;border-radius:30px;font-size:12px;transition:.2s;white-space:nowrap}.toast.show{opacity:1;transform:translate(-50%,0)}
-.smallprint{font-size:11px;color:var(--muted);line-height:1.5}
-@media(min-width:560px){body{padding:20px 0}.app{background:var(--bg);border-radius:28px;box-shadow:0 8px 45px rgba(0,0,0,.06);min-height:calc(100dvh - 40px)}.nav{bottom:20px;border-radius:0 0 28px 28px}}
-</style>
-</head>
-<body>
-<div class="app">
-  <header class="top">
-    <div class="brand"><div class="mark">↗</div>coinquest<span style="color:#9aaa91">.</span></div>
-    <button class="iconbtn" id="quickSettings" aria-label="Settings">⚙</button>
-  </header>
-
-  <main>
-    <section class="screen active" id="home">
-      <div class="eyebrow" id="todayLabel">YOUR MONEY, IN FOCUS</div>
-      <h1>Good money<br>habits start here.</h1>
-      <div class="hero">
-        <div class="eyebrow">TOTAL BALANCE</div>
-        <div class="balance" id="totalBalance">NPR 0</div>
-        <div class="herofoot">
-          <div><div class="eyebrow">INCOME THIS MONTH</div><div class="val" id="monthIncome">NPR 0</div></div>
-          <div><div class="eyebrow">SPENT THIS MONTH</div><div class="val" id="monthSpent">NPR 0</div></div>
-        </div>
-      </div>
-      <div class="grid2">
-        <div class="metric"><div class="eyebrow">AVAILABLE TO SPEND</div><div class="num green" id="spendable">NPR 0</div><div class="sub">Everyday pot balance</div></div>
-        <div class="metric"><div class="eyebrow">MONTHLY BUDGET LEFT</div><div class="num" id="budgetLeft">—</div><div class="sub" id="budgetCaption">Set a monthly budget</div></div>
-      </div>
-      <div class="sectionhead"><h2>Your money pots</h2><button class="textbtn" data-go="goals">MANAGE →</button></div>
-      <div class="pots" id="potList"></div>
-      <div class="sectionhead"><h2>Recent activity</h2><button class="textbtn" data-go="activity">SEE ALL →</button></div>
-      <div class="panel activity" id="recentList"></div>
-    </section>
-
-    <section class="screen" id="activity">
-      <div class="pagehead"><div><div class="eyebrow">YOUR MONEY TRAIL</div><h1 style="margin-bottom:0">Activity</h1></div><button class="secondary" id="exportCsv">Export CSV</button></div>
-      <div class="filters" id="activityFilters">
-        <button class="chip on" data-filter="all">All</button><button class="chip" data-filter="expense">Spent</button><button class="chip" data-filter="income">Money in</button><button class="chip" data-filter="transfer">Moves</button>
-      </div>
-      <div class="panel activity" id="allActivity"></div>
-    </section>
-
-    <section class="screen" id="goals">
-      <div class="eyebrow">GIVE YOUR MONEY A PURPOSE</div><h1>Goals & pots</h1>
-      <div class="notice" style="margin-bottom:14px">Keep money for important things separate from everyday spending. Moving money between pots does not count as spending.</div>
-      <div class="panel"><div class="sectionhead" style="margin:0 0 8px"><h2>Your pots</h2><button class="textbtn" id="addPotBtn">+ ADD POT</button></div><div id="allPots"></div></div>
-      <div class="panel" style="margin-top:12px"><div class="sectionhead" style="margin:0 0 8px"><h2>Targets</h2><button class="textbtn" id="editGoalsBtn">EDIT TARGETS</button></div><div id="goalTargets"></div></div>
-    </section>
-
-    <section class="screen" id="settings">
-      <div class="eyebrow">MAKE IT YOURS</div><h1>Settings</h1>
-      <div class="panel">
-        <h2 style="margin-bottom:8px">Your monthly plan</h2>
-        <div class="field"><label for="salary">Monthly take-home income (NPR)</label><input id="salary" type="number" min="0" step="100" placeholder="44000"></div>
-        <div class="field"><label for="budget">Monthly spending budget (NPR)</label><input id="budget" type="number" min="0" step="100" placeholder="30000"></div>
-        <button class="primary full" id="savePlan">Save monthly plan</button>
-      </div>
-      <div class="panel">
-        <h2 style="margin-bottom:8px">Opening balances</h2>
-        <p class="sub">Enter the money you already have in each pot when you start using CoinQuest. This is not income.</p>
-        <div id="openingFields"></div>
-        <button class="primary full" id="saveOpening">Save opening balances</button>
-      </div>
-      <div class="panel">
-        <h2>Backup & privacy</h2>
-        <div class="settingrow"><div><strong>Device-only storage</strong><small>Your records stay in this browser on this device.</small></div><span class="green">● ON</span></div>
-        <div class="settingrow"><div><strong>Download backup</strong><small>Save a copy of all your records.</small></div><button class="secondary" id="backupBtn">Download</button></div>
-        <div class="settingrow"><div><strong>Restore backup</strong><small>Replace this device's data with a backup file.</small></div><button class="secondary" id="restoreBtn">Restore</button><input id="restoreFile" type="file" accept="application/json" hidden></div>
-        <div class="settingrow"><div><strong>Export transactions</strong><small>Download a spreadsheet-friendly CSV.</small></div><button class="secondary" id="settingsCsv">Export</button></div>
-      </div>
-      <div class="panel">
-        <h2>About CoinQuest</h2><p class="smallprint">A personal money tracker. No bank connection, no account login and no cloud sync. Data is saved in this browser's local storage. Download backups regularly, especially before clearing browser data or changing devices.</p>
-        <button class="secondary full" id="resetBtn" style="color:var(--red);margin-top:12px">Reset all app data</button>
-      </div>
-    </section>
-  </main>
-</div>
-
-<nav class="nav">
-  <button class="active" data-screen="home"><span>⌂</span>Home</button>
-  <button data-screen="activity"><span>≡</span>Activity</button>
-  <button class="add" id="addBtn" aria-label="Add transaction">＋</button>
-  <button data-screen="goals"><span>◎</span>Goals</button>
-  <button data-screen="settings"><span>☷</span>More</button>
-</nav>
-
-<div class="modalback" id="entryModal">
-  <div class="modal">
-    <div class="modalhead"><div><div class="eyebrow">KEEP YOUR RECORDS CURRENT</div><h2>New entry</h2></div><button class="close" data-close>×</button></div>
-    <div class="segment" id="typeSegment"><button class="on" data-type="expense">Spent</button><button data-type="income">Money in</button><button data-type="transfer">Move</button></div>
-    <div class="field"><label for="amount">AMOUNT (NPR)</label><input id="amount" type="number" min="1" step="1" inputmode="decimal" placeholder="0"></div>
-    <div class="field" id="categoryField"><label for="category">CATEGORY</label><select id="category"><option>Food</option><option>Transport</option><option>Rent</option><option>Bills</option><option>Coffee</option><option>Social</option><option>Education</option><option>Shopping</option><option>Health</option><option>Other</option></select></div>
-    <div class="field"><label for="fromPot" id="fromLabel">FROM POT</label><select id="fromPot"></select></div>
-    <div class="field" id="toField" hidden><label for="toPot">MOVE TO</label><select id="toPot"></select></div>
-    <div class="field"><label for="note">NOTE (OPTIONAL)</label><input id="note" maxlength="70" placeholder="What was it for?"></div>
-    <div class="field"><label for="entryDate">DATE</label><input id="entryDate" type="date"></div>
-    <button class="primary full" id="saveEntry">Save entry</button>
-    <p class="smallprint" style="text-align:center;margin:10px 0 0">Transfers between your pots don't count as income or spending.</p>
-  </div>
-</div>
-<div class="modalback" id="potModal">
-  <div class="modal">
-    <div class="modalhead"><div><div class="eyebrow">ORGANISE YOUR MONEY</div><h2 id="potModalTitle">Add a pot</h2></div><button class="close" data-close>×</button></div>
-    <div class="field"><label for="potName">POT NAME</label><input id="potName" maxlength="25" placeholder="e.g. Travel"></div>
-    <div class="field"><label for="potIcon">ICON</label><select id="potIcon"><option>◉</option><option>🏠</option><option>🎓</option><option>🛟</option><option>☕</option><option>✈️</option><option>🎯</option><option>🛒</option></select></div>
-    <div class="field"><label for="potTarget">SAVINGS TARGET (OPTIONAL)</label><input id="potTarget" type="number" min="0" step="100" placeholder="0"></div>
-    <button class="primary full" id="savePot">Save pot</button>
-  </div>
-</div>
-<div class="modalback" id="goalsModal">
-  <div class="modal">
-    <div class="modalhead"><div><div class="eyebrow">YOUR PRIORITIES</div><h2>Goal targets</h2></div><button class="close" data-close>×</button></div>
-    <div id="goalEditFields"></div><button class="primary full" id="saveGoalTargets">Save targets</button>
-  </div>
-</div>
-<div class="toast" id="toast" role="status"></div>
-
-<script>
-(()=>{
-const KEY='coinquest_v2_local';
-const defaults=()=>({version:2,settings:{salary:44000,budget:30000},pots:[
-{id:'everyday',name:'Everyday',icon:'◉',opening:0,target:0},
-{id:'education',name:'MCA fee',icon:'🎓',opening:0,target:50000},
-{id:'emergency',name:'Emergency fund',icon:'🛟',opening:0,target:90000}
-],entries:[],goals:{education:50000,emergency:90000}});
-let data=load(),entryType='expense',filter='all',editingPot=null;
-function migrateLegacy(old){
-  const names=['Everyday','MCA fee','Emergency','Education','Buffer','Unallocated'];
-  const pots=names.map((name,i)=>({id:'legacy_'+name.toLowerCase().replace(/[^a-z]+/g,'_'),name,icon:i===1?'🎓':i===2?'🛟':i===0?'◉':'◇',opening:0,target:i===1?Number(old.set?.fee)||50000:i===2?Number(old.set?.goal)||90000:0}));
-  const idFor=name=>pots.find(p=>p.name===name)?.id||'';
-  const entries=[];
-  for(const e of (old.entries||[]).filter(e=>!e.del)){
-    (e.moves||[]).forEach((m,i)=>{const [from,to,amount]=m;const a=Math.round(Number(amount)||0);if(a<=0)return;
-      let type,src='',dest='';
-      if(from==='Income'){type='income';dest=idFor(to)}
-      else if(to==='Spent'){type='expense';src=idFor(from)}
-      else{type='transfer';src=idFor(from);dest=idFor(to)}
-      if((type==='expense'&&!src)||((type==='income'||type==='transfer')&&!dest))return;
-      entries.push({id:String(e.id)+'_'+i,type,amount:a,date:e.date||today(),note:e.note||'',category:type==='expense'?'Other':'',from:src,to:dest});
-    });
-  }
-  const everyday=Number(old.set?.Everyday)||0;
-  return {version:2,settings:{salary:Number(old.set?.salary)||44000,budget:everyday||30000},pots,entries,goals:{education:Number(old.set?.fee)||50000,emergency:Number(old.set?.goal)||90000}};
-}
-function load(){try{const x=JSON.parse(localStorage.getItem(KEY));if(x&&Array.isArray(x.pots)&&Array.isArray(x.entries))return x}catch(e){}try{const legacy=JSON.parse(localStorage.getItem('mymoney'));if(legacy&&Array.isArray(legacy.entries)){const migrated=migrateLegacy(legacy);localStorage.setItem(KEY,JSON.stringify(migrated));return migrated}}catch(e){}return defaults()}
-function persist(){localStorage.setItem(KEY,JSON.stringify(data));render()}
-const $=id=>document.getElementById(id);
-const fmt=n=>'NPR '+Math.round(Number(n)||0).toLocaleString('en-IN');
-const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
-const month=()=>today().slice(0,7);
-const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-function potBalance(id){const p=data.pots.find(p=>p.id===id);if(!p)return 0;let n=Number(p.opening)||0;for(const e of data.entries){if(e.type==='income'&&e.to===id)n+=e.amount;if(e.type==='expense'&&e.from===id)n-=e.amount;if(e.type==='transfer'){if(e.from===id)n-=e.amount;if(e.to===id)n+=e.amount}}return n}
-function totals(){let income=0,spent=0;for(const e of data.entries.filter(e=>e.date.startsWith(month()))){if(e.type==='income')income+=e.amount;if(e.type==='expense')spent+=e.amount}return{income,spent}}
-function allBalance(){return data.pots.reduce((s,p)=>s+potBalance(p.id),0)}
-function toast(s){const t=$('toast');t.textContent=s;t.classList.add('show');clearTimeout(toast.timer);toast.timer=setTimeout(()=>t.classList.remove('show'),2300)}
-function showScreen(id){document.querySelectorAll('.screen').forEach(x=>x.classList.toggle('active',x.id===id));document.querySelectorAll('[data-screen]').forEach(x=>x.classList.toggle('active',x.dataset.screen===id));window.scrollTo({top:0,behavior:'smooth'});if(id==='settings')fillSettings()}
-function iconFor(e){if(e.type==='income')return'↙';if(e.type==='transfer')return'⇄';const m={Food:'🥗',Transport:'🚌',Rent:'⌂',Bills:'▤',Coffee:'☕',Social:'♧',Education:'🎓',Shopping:'◇',Health:'＋',Other:'•'};return m[e.category]||'•'}
-function txHTML(e){const p=data.pots.find(p=>p.id===e.from);const to=data.pots.find(p=>p.id===e.to);let title=e.note|| (e.type==='transfer'?'Move money':e.category|| (e.type==='income'?'Money in':'Spent'));let amt=(e.type==='expense'?'−':e.type==='income'?'+':'⇄')+fmt(e.amount);let cls=e.type==='expense'?'expense':e.type==='income'?'income':'';let meta=e.date+' · '+(e.type==='transfer'?(p?.name||'Pot')+' → '+(to?.name||'Pot'):e.type==='expense'?(p?.name||'Pot')+' · '+e.category:(to?.name||'Pot'));return `<div class="tx"><div class="txicon">${iconFor(e)}</div><div class="txbody"><div class="txname">${esc(title)}</div><div class="txmeta">${esc(meta)}</div></div><div class="txamount ${cls}">${amt}</div></div>`}
-function render(){
-const t=totals();$('totalBalance').textContent=fmt(allBalance());$('monthIncome').textContent=fmt(t.income);$('monthSpent').textContent=fmt(t.spent);
-const everyday=potBalance('everyday');$('spendable').textContent=fmt(everyday);
-const budget=Math.max(0,Number(data.settings.budget)||0);$('budgetLeft').textContent=budget?fmt(budget-t.spent):'—';$('budgetCaption').textContent=budget?(t.spent>budget?'Over monthly budget':'Monthly budget remaining'):'Set a monthly budget';
-$('todayLabel').textContent=new Date().toLocaleDateString(undefined,{weekday:'long',month:'long',day:'numeric'}).toUpperCase();
-const pots=data.pots;
-$('potList').innerHTML=pots.map(p=>{let b=potBalance(p.id),target=Number(p.target)||0,pr=target?Math.max(0,Math.min(100,b/target*100)):0;return `<div class="pot"><div class="poticon">${esc(p.icon)}</div><div class="potmain"><div class="potname">${esc(p.name)}</div><div class="potdesc">${target?fmt(b)+' of '+fmt(target):'Available balance'}</div>${target?`<div class="track"><span style="width:${pr}%"></span></div>`:''}</div><div class="potamt">${fmt(b)}</div></div>`}).join('');
-const recent=[...data.entries].sort((a,b)=>(b.date+b.id).localeCompare(a.date+a.id)).slice(0,4);$('recentList').innerHTML=recent.length?recent.map(txHTML).join(''):'<div class="empty">Your money story starts with your first entry.</div>';
-const list=[...data.entries].sort((a,b)=>(b.date+b.id).localeCompare(a.date+a.id)).filter(e=>filter==='all'||e.type===filter);$('allActivity').innerHTML=list.length?list.map(e=>`<div class="txwrap" style="position:relative">${txHTML(e)}<div style="display:flex;justify-content:flex-end;gap:7px;margin:-5px 0 8px"><button class="textbtn" data-delete="${e.id}" style="color:var(--red)">DELETE</button></div></div>`).join(''):'<div class="empty">No entries here yet.</div>';
-$('allPots').innerHTML=pots.map(p=>{let b=potBalance(p.id),target=Number(p.target)||0,pr=target?Math.max(0,Math.min(100,b/target*100)):0;return `<div class="goal"><div class="goalrow"><div><span style="margin-right:7px">${esc(p.icon)}</span><span class="goalname">${esc(p.name)}</span></div><div class="goalamt">${fmt(b)}</div></div>${target?`<div class="track"><span style="width:${pr}%"></span></div><div class="goalmeta"><span>${Math.round(pr)}% funded</span><span>Target ${fmt(target)}</span></div>`:`<div class="goalmeta"><span>Everyday money pot</span><span></span></div>`}</div>`}).join('');
-$('goalTargets').innerHTML=pots.filter(p=>Number(p.target)>0).map(p=>`<div class="goalrow" style="padding:9px 0"><div><div class="goalname">${esc(p.name)}</div><div class="sub">Current ${fmt(potBalance(p.id))}</div></div><div class="goalamt">${fmt(p.target)}</div></div>`).join('')||'<div class="empty">Add a target to a pot to track a goal.</div>';
-}
-function fillSettings(){$('salary').value=data.settings.salary??'';$('budget').value=data.settings.budget??'';$('openingFields').innerHTML=data.pots.map(p=>`<div class="field"><label>${esc(p.name)} — OPENING BALANCE (NPR)</label><input type="number" min="0" step="1" data-opening="${p.id}" value="${Number(p.opening)||0}"></div>`).join('')}
-function populatePotSelects(){const opts=data.pots.map(p=>`<option value="${p.id}">${esc(p.name)}</option>`).join('');$('fromPot').innerHTML=opts;$('toPot').innerHTML=opts}
-function openEntry(){populatePotSelects();$('amount').value='';$('note').value='';$('entryDate').value=today();$('category').value='Food';setType('expense');$('entryModal').classList.add('show');setTimeout(()=>$('amount').focus(),150)}
-function setType(t){entryType=t;document.querySelectorAll('#typeSegment button').forEach(b=>b.classList.toggle('on',b.dataset.type===t));$('categoryField').hidden=t!=='expense';$('toField').hidden=t!=='transfer';$('fromLabel').textContent=t==='income'?'TO POT':'FROM POT';$('saveEntry').textContent=t==='transfer'?'Move money':t==='income'?'Save income':'Save expense'}
-function closeModals(){document.querySelectorAll('.modalback').forEach(m=>m.classList.remove('show'))}
-function saveEntry(){const amount=Math.round(Number($('amount').value));const from=$('fromPot').value,to=$('toPot').value;if(!Number.isFinite(amount)||amount<=0)return toast('Enter an amount greater than zero.');if(entryType==='transfer'&&from===to)return toast('Choose two different pots.');if((entryType==='expense'||entryType==='transfer')&&potBalance(from)<amount)return toast('Not enough money in that pot.');if(entryType==='income'&&!to)return toast('Choose where the money goes.');if(entryType==='transfer'&&!to)return toast('Choose a destination pot.');const e={id:String(Date.now())+Math.random().toString(16).slice(2,6),type:entryType,amount,date:$('entryDate').value||today(),note:$('note').value.trim(),category:entryType==='expense'?$('category').value:'',from:entryType==='income'?'':from,to:entryType==='income'?from:entryType==='transfer'?to:''};data.entries.push(e);closeModals();persist();toast('Entry saved.')}
-function addPot(){editingPot=null;$('potModalTitle').textContent='Add a pot';$('potName').value='';$('potTarget').value='';$('potIcon').value='◉';$('potModal').classList.add('show')}
-function savePot(){const name=$('potName').value.trim();if(!name)return toast('Give your pot a name.');if(data.pots.some(p=>p.name.toLowerCase()===name.toLowerCase()&&p.id!==editingPot))return toast('A pot with that name already exists.');if(editingPot){let p=data.pots.find(p=>p.id===editingPot);p.name=name;p.icon=$('potIcon').value;p.target=Math.max(0,Number($('potTarget').value)||0)}else{data.pots.push({id:'pot_'+Date.now(),name,icon:$('potIcon').value,opening:0,target:Math.max(0,Number($('potTarget').value)||0)})}closeModals();persist();toast('Pot saved.')}
-function editGoals(){$('goalEditFields').innerHTML=data.pots.map(p=>`<div class="field"><label>${esc(p.name.toUpperCase())} TARGET (NPR)</label><input type="number" min="0" step="100" data-target="${p.id}" value="${Number(p.target)||0}"></div>`).join('');$('goalsModal').classList.add('show')}
-function csv(){const rows=[['Date','Type','Amount NPR','Category','From pot','To pot','Note'],...data.entries.map(e=>[e.date,e.type,e.amount,e.category||'',data.pots.find(p=>p.id===e.from)?.name||'',data.pots.find(p=>p.id===e.to)?.name||'',e.note||''])];const text=rows.map(r=>r.map(x=>'"'+String(x).replace(/"/g,'""')+'"').join(',')).join('\r\n');download(new Blob([text],{type:'text/csv;charset=utf-8'}),'coinquest-transactions.csv')}
-function download(blob,name){const a=document.createElement('a');const url=URL.createObjectURL(blob);a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)}
-document.querySelectorAll('[data-screen]').forEach(b=>b.addEventListener('click',()=>showScreen(b.dataset.screen)));
-document.querySelectorAll('[data-go]').forEach(b=>b.addEventListener('click',()=>showScreen(b.dataset.go)));
-$('quickSettings').onclick=()=>showScreen('settings');$('addBtn').onclick=openEntry;
-document.querySelectorAll('[data-close]').forEach(b=>b.onclick=closeModals);
-document.querySelectorAll('.modalback').forEach(m=>m.addEventListener('click',e=>{if(e.target===m)closeModals()}));
-document.querySelectorAll('#typeSegment button').forEach(b=>b.onclick=()=>setType(b.dataset.type));
-$('saveEntry').onclick=saveEntry;
-$('savePlan').onclick=()=>{data.settings.salary=Math.max(0,Number($('salary').value)||0);data.settings.budget=Math.max(0,Number($('budget').value)||0);persist();toast('Monthly plan saved.')};
-$('saveOpening').onclick=()=>{document.querySelectorAll('[data-opening]').forEach(i=>{const p=data.pots.find(p=>p.id===i.dataset.opening);if(p)p.opening=Math.max(0,Number(i.value)||0)});persist();toast('Opening balances saved.')};
-$('addPotBtn').onclick=addPot;$('savePot').onclick=savePot;$('editGoalsBtn').onclick=editGoals;
-$('saveGoalTargets').onclick=()=>{document.querySelectorAll('[data-target]').forEach(i=>{const p=data.pots.find(p=>p.id===i.dataset.target);if(p)p.target=Math.max(0,Number(i.value)||0)});closeModals();persist();toast('Targets updated.')};
-$('activityFilters').onclick=e=>{const b=e.target.closest('[data-filter]');if(!b)return;filter=b.dataset.filter;document.querySelectorAll('[data-filter]').forEach(x=>x.classList.toggle('on',x===b));render()};
-$('allActivity').onclick=e=>{const b=e.target.closest('[data-delete]');if(!b)return;const id=b.dataset.delete;if(!confirm('Delete this transaction? The pot balances will be recalculated.'))return;data.entries=data.entries.filter(x=>x.id!==id);persist();toast('Transaction deleted.')};
-$('backupBtn').onclick=()=>download(new Blob([JSON.stringify(data,null,2)],{type:'application/json'}),'coinquest-backup-'+today()+'.json');
-$('restoreBtn').onclick=()=>$('restoreFile').click();
-$('restoreFile').onchange=async e=>{const f=e.target.files[0];if(!f)return;try{const v=JSON.parse(await f.text());if(!v||!Array.isArray(v.entries))throw Error();const restored=Array.isArray(v.pots)&&v.settings?v:(v.set?migrateLegacy(v):null);if(!restored)throw Error();if(!confirm('Restore this backup? It will replace the data currently on this device.'))return;data=restored;persist();fillSettings();toast('Backup restored.')}catch(err){toast('That backup file is not valid.')}finally{e.target.value=''}};
-$('exportCsv').onclick=csv;$('settingsCsv').onclick=csv;
-$('resetBtn').onclick=()=>{if(!confirm('This permanently clears CoinQuest data on this device. Download a backup first if you need one. Continue?'))return;data=defaults();persist();fillSettings();toast('CoinQuest has been reset.')};
-$('entryDate').value=today();
-render();fillSettings();
-})();
-if('serviceWorker' in navigator && location.protocol !== 'file:'){navigator.serviceWorker.register('./sw.js').catch(()=>{});}
-</script>
-</body>
-</html>
-=======
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>My Money</title>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#0b0d10;--card:#14181d;--field:#1b2027;--fg:#edf0f3;--mute:#929ba7;--line:#262d36;--acc:#3ddc97;--red:#ff7a7a;color-scheme:dark}
+:root{--bg:#0b0d10;--card:#14181d;--field:#1b2027;--fg:#edf0f3;--mute:#929ba7;--line:#262d36;--acc:#3ddc97;--red:#ff7a7a;--warn:#fbbf24;color-scheme:dark}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}html{scroll-behavior:smooth}
 body{margin:0;background:radial-gradient(ellipse at top,#12211d,var(--bg) 55%) fixed var(--bg);color:var(--fg);font:400 15px/1.5 Inter,system-ui,sans-serif}
 main{max-width:460px;margin:auto;padding:20px clamp(14px,4vw,22px) calc(110px + env(safe-area-inset-bottom))}a{color:var(--mute);text-decoration:none;font-size:13px}
@@ -305,6 +15,8 @@ section,details,.card{background:var(--card);border:1px solid var(--line);border
 .hero{background:linear-gradient(145deg,#173a2e,#14181d 75%);padding:26px 20px}.hero .m{letter-spacing:.04em}
 h1{font-size:clamp(30px,10vw,40px);margin:4px 0;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
 .pills{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:12px}.pills .card{margin:0;color:var(--mute);font-size:13px}.pills .card div{font-size:18px;font-weight:600;color:var(--acc)}.pills .out div{color:var(--red)}
+.pace{margin-top:12px;padding-top:12px;border-top:1px solid rgba(255,255,255,.08);display:flex;justify-content:space-between;align-items:center;font-size:13px}
+.pace b{color:var(--acc);font-size:15px}
 .item{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin-bottom:8px}
 #buckets>div{padding:10px 0;border-bottom:1px solid var(--line)}#buckets>div:last-child{border:0}
 input,select,button{font:inherit;width:100%;min-height:48px;padding:11px 14px;margin:5px 0;border-radius:12px;border:1px solid var(--line);background:var(--field);color:var(--fg);transition:transform .15s,background .2s,border-color .2s,color .2s}
@@ -312,6 +24,16 @@ input:focus,select:focus{outline:0;border-color:var(--acc)}button:focus-visible{
 button{background:var(--acc);border:0;color:#062417;font-weight:600;cursor:pointer}button:active{transform:scale(.97)}
 button.alt{background:var(--field);color:var(--fg);border:1px solid var(--line)}button.on{border-color:var(--acc);color:var(--acc);background:#15291f}
 button.sm{width:auto;min-height:0;font-size:12px;padding:6px 12px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}
+.chip{width:auto;min-height:0;padding:6px 11px;margin:0;font-size:12px;border-radius:99px;background:var(--field);color:var(--mute);border:1px solid var(--line)}
+.chip.on{border-color:var(--acc);color:var(--acc);background:#15291f}
+.bar-wrap{display:flex;height:8px;border-radius:9px;overflow:hidden;background:var(--line);margin:10px 0 8px}
+.bar-seg{height:100%;transition:width .4s}
+.leg{display:flex;flex-wrap:wrap;gap:8px 12px;font-size:12px;color:var(--mute)}
+.leg span{display:inline-flex;align-items:center;gap:5px}
+.dot{width:8px;height:8px;border-radius:50%;display:inline-block}
+.badge{display:inline-block;font-size:11px;padding:2px 7px;border-radius:6px;background:var(--field);color:var(--mute);margin-right:6px;border:1px solid var(--line)}
+.act{display:flex;gap:6px;flex-shrink:0}
 progress{appearance:none;width:100%;height:6px;border:0;border-radius:9px;overflow:hidden;background:var(--line)}progress::-webkit-progress-bar{background:var(--line)}progress::-webkit-progress-value{background:var(--acc);border-radius:9px;transition:width .5s}progress::-moz-progress-bar{background:var(--acc)}
 summary{font-weight:600;cursor:pointer}[hidden]{display:none}
 nav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:460px;display:flex;align-items:center;padding:6px 8px calc(6px + env(safe-area-inset-bottom));background:rgba(11,13,16,.82);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-top:1px solid var(--line)}
@@ -319,93 +41,431 @@ nav button{flex:1;background:none;color:var(--mute);font-size:13px;margin:0;padd
 nav .plus{flex:0 0 52px;height:52px;margin:0 8px;border-radius:16px;background:var(--acc);color:#062417;font-size:26px}nav .plus.active{background:var(--acc);color:#062417}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style></head><body><main>
-<a href="index.html">← Hub</a>
+<div class="row"><a href="index.html">← Hub</a><div id="sync-stat" class="m">Local</div></div>
 <div class="row"><div class="title px">CoinQuest</div><div class="m"><span id="streak">0</span>-day streak</div></div>
 <div id="msg" class="m" role="status"></div>
+
 <div class="screen active" id="home">
-<section class="hero"><div class="px m">Total balance</div><h1 id="total"></h1><div id="hint" class="m"></div></section>
-<div class="pills"><div class="card">In this month<div id="min"></div></div><div class="card out">Spent<div id="mout"></div></div></div>
-<button id="pay">Record salary</button></div>
-<div class="screen" id="log"><h2>History</h2><div id="hist"></div></div>
-<div class="screen" id="add-s"><h2>New entry</h2><section>
-<div class="row"><button class="alt on" data-k="spend">Spent</button><button class="alt" data-k="in">Money in</button><button class="alt" data-k="move">Move</button></div>
-<input id="amt" type="number" inputmode="numeric" min="1" placeholder="Amount (NPR)" aria-label="Amount">
-<select id="from" aria-label="From"></select><select id="to" aria-label="To"></select>
-<input id="note" placeholder="What was it for? (optional)" aria-label="Note"><button id="add">Save</button></section></div>
-<div class="screen" id="goals"><h2>Goals</h2><section id="buckets"></section></div>
-<div class="screen" id="more"><h2>Settings</h2><details id="setbox"><summary>Settings: salary plan and goals</summary><div id="set"></div><button id="save">Save settings</button></details>
-<details><summary>Sync and backup</summary>
-<div id="cloud" hidden><input id="email" type="email" placeholder="Email" aria-label="Email"><input id="pw" type="password" placeholder="Password" aria-label="Password"><button id="login">Sign in and sync</button></div>
-<div id="nocloud" class="m">Saved on this device only. Add your Supabase keys in the code to sync.</div>
-<button id="exp" class="alt">Download backup</button><label class="m">Restore backup<input id="imp" type="file" accept=".json"></label></details>
+<section class="hero">
+  <div class="px m">Total balance</div>
+  <h1 id="total"></h1>
+  <div id="hint" class="m"></div>
+  <div class="pace" id="pace-box">
+    <span class="m">Safe daily spend (<span id="days-left">0</span>d left)</span>
+    <b id="daily-pace">NPR 0</b>
+  </div>
+</section>
+<div class="pills">
+  <div class="card">In this month<div id="min"></div></div>
+  <div class="card out">Spent<div id="mout"></div></div>
+</div>
+<button id="pay">Record salary</button>
+</div>
+
+<div class="screen" id="log">
+  <div class="row"><h2>History</h2><input id="f-mo" type="month" style="width:auto;min-height:36px;padding:6px 10px;font-size:13px" aria-label="Filter month"></div>
+  <section id="cat-summary" hidden>
+    <div class="row"><span class="m">Monthly spending breakdown</span><b id="cat-total" style="font-size:13px"></b></div>
+    <div class="bar-wrap" id="cat-bar"></div>
+    <div class="leg" id="cat-leg"></div>
+  </section>
+  <div id="hist"></div>
+</div>
+
+<div class="screen" id="add-s">
+  <h2 id="form-title">New entry</h2>
+  <section>
+    <div class="row">
+      <button class="alt on" data-k="spend">Spent</button>
+      <button class="alt" data-k="in">Money in</button>
+      <button class="alt" data-k="move">Move</button>
+    </div>
+    <input id="amt" type="number" inputmode="numeric" min="1" placeholder="Amount (NPR)" aria-label="Amount">
+    <div id="cat-box">
+      <div class="chips" id="cats"></div>
+    </div>
+    <select id="from" aria-label="From"></select>
+    <select id="to" aria-label="To"></select>
+    <input id="dt" type="date" aria-label="Date">
+    <input id="note" placeholder="What was it for? (optional)" aria-label="Note">
+    <div class="row">
+      <button id="cancel-edit" class="alt" hidden>Cancel</button>
+      <button id="add">Save</button>
+    </div>
+  </section>
+</div>
+
+<div class="screen" id="goals"><h2>Goals & Buckets</h2><section id="buckets"></section></div>
+
+<div class="screen" id="more"><h2>Settings</h2>
+  <details id="setbox"><summary>Settings: salary plan and goals</summary>
+    <div id="set"></div>
+    <div class="m" id="plan-check" style="margin-top:6px"></div>
+    <button id="save">Save settings</button>
+  </details>
+  <details><summary>Sync and backup</summary>
+    <div id="cloud" hidden>
+      <div id="auth-out">
+        <input id="email" type="email" placeholder="Email" aria-label="Email">
+        <input id="pw" type="password" placeholder="Password" aria-label="Password">
+        <button id="login">Sign in and sync</button>
+      </div>
+      <div id="auth-in" hidden>
+        <div class="m" style="margin:6px 0">Signed in as <b id="user-email"></b></div>
+        <div class="row">
+          <button id="sync-now" class="alt">Sync now</button>
+          <button id="logout" class="alt">Sign out</button>
+        </div>
+      </div>
+    </div>
+    <div id="nocloud" class="m">Saved on this device only. Add your Supabase keys in the code to sync.</div>
+    <button id="exp" class="alt">Download backup</button>
+    <label class="m">Restore backup<input id="imp" type="file" accept=".json"></label>
+  </details>
 </div>
 </main>
-<nav><button class="active" data-s="home">Home</button><button data-s="log">History</button><button class="plus" data-s="add-s" aria-label="Add">+</button><button data-s="goals">Goals</button><button data-s="more">More</button></nav>
+
+<nav>
+  <button class="active" data-s="home">Home</button>
+  <button data-s="log">History</button>
+  <button class="plus" data-s="add-s" aria-label="Add">+</button>
+  <button data-s="goals">Goals</button>
+  <button data-s="more">More</button>
+</nav>
+
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
 <script>
-// Paste your Supabase project URL and anon (public) key. Never paste the service_role key.
 const URL_='https://hiuqvzvkjyaynlhiqlis.supabase.co', KEY_='sb_publishable_KYKiBNix0Als5Xf3x3uZwQ_OOb_9o_b';
 const B=['Everyday','MCA fee','Emergency','Education','Buffer','Unallocated'];
-const PLAN=['Everyday','Emergency','Education','Buffer'];
-const $=i=>document.getElementById(i), n=v=>'NPR '+v.toLocaleString('en-IN');
+const PLAN=['Everyday','MCA fee','Emergency','Education','Buffer'];
+const CATS=['Food','Transport','Bills','MCA / Study','Personal','Other'];
+const CAT_COLORS={'Food':'#3ddc97','Transport':'#60a5fa','Bills':'#fbbf24','MCA / Study':'#c084fc','Personal':'#f472b6','Other':'#929ba7'};
+
+const $=i=>document.getElementById(i), n=v=>'NPR '+Math.round(v).toLocaleString('en-IN');
 const el=(t,x,c)=>{const e=document.createElement(t);e.textContent=x??'';if(c)e.className=c;return e};
-const F={salary:'Monthly salary',Everyday:'Plan: everyday',Emergency:'Plan: emergency',Education:'Plan: education',Buffer:'Plan: buffer',goal:'Emergency fund goal',fee:'MCA fee'};
-let D={entries:[],set:{},setAt:0}, sb=null, kind='spend';
+const F={
+  salary:'Monthly salary (NPR)',
+  Everyday:'Plan: Everyday',
+  'MCA fee':'Plan: MCA fee (monthly)',
+  Emergency:'Plan: Emergency',
+  Education:'Plan: Education',
+  Buffer:'Plan: Buffer',
+  goal:'Emergency fund goal',
+  fee:'Total MCA fee goal'
+};
+
+let D={entries:[],set:{},setAt:0}, sb=null, kind='spend', selCat='Food', editId=null, syncTimer=null;
 try{D=JSON.parse(localStorage.getItem('mymoney'))||D}catch(e){}
 const S=k=>+D.set[k]||0, say=t=>$('msg').textContent=t;
+const today=()=>new Date().toLocaleDateString('en-CA');
 const live=()=>D.entries.filter(e=>!e.del);
-function bal(){const t={};B.forEach(b=>t[b]=0);live().forEach(e=>e.moves.forEach(([f,to,a])=>{if(f in t)t[f]-=a;if(to in t)t[to]+=a}));return t}
-async function store(){
+
+function bal(){
+  const t={};B.forEach(b=>t[b]=0);
+  live().forEach(e=>e.moves.forEach(([f,to,a])=>{if(f in t)t[f]-=a;if(to in t)t[to]+=a}));
+  return t;
+}
+
+function store(immediate=false){
   try{localStorage.setItem('mymoney',JSON.stringify(D))}catch(e){say('This browser is not saving data.')}
   draw();
   if(!sb)return;
-  const {data:{session}}=await sb.auth.getSession(); if(!session)return;
-  const r=await sb.from('money').select('data').maybeSingle(); if(r.error)return say('Sync failed. Saved on this device.');
-  if(r.data){const c=r.data.data,m=new Map(c.entries.map(e=>[e.id,e]));
-    D.entries.forEach(e=>{if(!m.get(e.id)?.del)m.set(e.id,e)});D.entries=[...m.values()];
-    if(c.setAt>D.setAt){D.set=c.set;D.setAt=c.setAt;fill()}}
-  const w=await sb.from('money').upsert({user_id:session.user.id,data:D});
-  localStorage.setItem('mymoney',JSON.stringify(D));draw();say(w.error?'Sync failed. Saved on this device.':'Synced.');
+  clearTimeout(syncTimer);
+  if(immediate) pushSync();
+  else syncTimer=setTimeout(pushSync,1200);
 }
+
+async function pushSync(){
+  if(!sb)return;
+  const {data:{session}}=await sb.auth.getSession();
+  updateAuthUI(session);
+  if(!session)return;
+  $('sync-stat').textContent='Syncing…';
+  const r=await sb.from('money').select('data').maybeSingle();
+  if(r.error){$('sync-stat').textContent='Offline';return say('Sync failed. Saved on this device.')}
+  if(r.data){
+    const c=r.data.data,m=new Map(c.entries.map(e=>[e.id,e]));
+    D.entries.forEach(e=>{if(!m.get(e.id)?.del)m.set(e.id,e)});
+    D.entries=[...m.values()];
+    if(c.setAt>D.setAt){D.set=c.set;D.setAt=c.setAt;fill()}
+  }
+  const w=await sb.from('money').upsert({user_id:session.user.id,data:D});
+  localStorage.setItem('mymoney',JSON.stringify(D));
+  draw();
+  $('sync-stat').textContent=w.error?'Sync error':'Synced';
+  if(!w.error)say('Synced.');
+}
+
+function updateAuthUI(session){
+  if(!sb)return;
+  $('auth-out').hidden=!!session;
+  $('auth-in').hidden=!session;
+  if(session){
+    $('user-email').textContent=session.user.email;
+    if($('sync-stat').textContent==='Local')$('sync-stat').textContent='Synced';
+  }else{
+    $('sync-stat').textContent='Local';
+  }
+}
+
+function goScreen(id){
+  document.querySelectorAll('.screen').forEach(x=>x.classList.toggle('active',x.id===id));
+  document.querySelectorAll('[data-s]').forEach(x=>x.classList.toggle('active',x.dataset.s===id));
+  say('');scrollTo(0,0);
+}
+
 function options(){
   const set=(id,list)=>{$(id).replaceChildren(...list.map(v=>el('option',v)))};
-  set('from',kind==='in'?['Income']:B); set('to',kind==='spend'?['Spent']:B);
+  set('from',kind==='in'?['Income']:B);
+  set('to',kind==='spend'?['Spent']:B);
   if(kind==='move')$('to').value='Emergency';
-  $('from').hidden=kind==='in'; $('to').hidden=kind==='spend';
+  $('from').hidden=kind==='in';
+  $('to').hidden=kind==='spend';
+  $('cat-box').hidden=kind!=='spend';
 }
+
+function renderCats(){
+  $('cats').replaceChildren(...CATS.map(c=>{
+    const b=el('button',c,'chip'+(selCat===c?' on':''));
+    b.type='button';
+    b.onclick=()=>{selCat=c;renderCats()};
+    return b;
+  }));
+}
+
+function startEdit(e){
+  editId=e.id;
+  $('form-title').textContent='Edit entry';
+  $('cancel-edit').hidden=false;
+  const [f,to,a]=e.moves[0];
+  kind=f==='Income'?'in':(to==='Spent'?'spend':'move');
+  document.querySelectorAll('[data-k]').forEach(x=>x.classList.toggle('on',x.dataset.k===kind));
+  options();
+  if(f!=='Income')$('from').value=f;
+  if(to!=='Spent')$('to').value=to;
+  $('amt').value=a;
+  $('dt').value=e.date;
+  $('note').value=e.note||'';
+  if(e.cat&&CATS.includes(e.cat)){selCat=e.cat;renderCats()}
+  goScreen('add-s');
+}
+
+function resetForm(){
+  editId=null;
+  $('form-title').textContent='New entry';
+  $('cancel-edit').hidden=true;
+  $('amt').value='';
+  $('note').value='';
+  $('dt').value=today();
+}
+
 function draw(){
-  const t=bal(); $('total').textContent=n(B.reduce((a,b)=>a+t[b],0));
+  const t=bal();
+  $('total').textContent=n(B.reduce((a,b)=>a+t[b],0));
   $('hint').textContent=S('salary')?'':'Start here: fill in Settings, then add your current balances with “Money in”.';
-  $('buckets').replaceChildren(...B.map(b=>{const d=el('div'),r=el('div','','row'),g=b==='Emergency'?S('goal'):b==='MCA fee'?S('fee'):0;
+
+  // Safe daily spend calculation based on Everyday balance & remaining days in month
+  const now=new Date();
+  const lastDay=new Date(now.getFullYear(),now.getMonth()+1,0).getDate();
+  const daysLeft=Math.max(1,lastDay-now.getDate()+1);
+  const dailySafe=Math.max(0,t['Everyday'])/daysLeft;
+  $('days-left').textContent=daysLeft;
+  $('daily-pace').textContent=n(dailySafe)+'/day';
+  $('daily-pace').style.color=dailySafe<200&&t['Everyday']>0?'var(--warn)':'var(--acc)';
+
+  // Buckets & Goals
+  $('buckets').replaceChildren(...B.map(b=>{
+    const d=el('div'),r=el('div','','row'),g=b==='Emergency'?S('goal'):b==='MCA fee'?S('fee'):0;
     r.append(el('span',b),el('b',n(t[b])));d.append(r);
-    if(g){const p=el('progress');p.max=g;p.value=Math.max(0,t[b]);d.append(p,el('div',Math.floor(t[b]/g*100)+'% of '+n(g),'m'))}return d}));
-  const mo=new Date().toLocaleDateString('en-CA').slice(0,7),mv=live().filter(e=>e.date.startsWith(mo)).flatMap(e=>e.moves),sum=(i,v)=>n(mv.filter(m=>m[i]===v).reduce((a,m)=>a+m[2],0));
-  $('min').textContent=sum(0,'Income');$('mout').textContent=sum(1,'Spent');
-  const days=new Set(live().map(e=>e.date)),d=new Date();let c=0;if(!days.has(d.toLocaleDateString('en-CA')))d.setDate(d.getDate()-1);
-  while(days.has(d.toLocaleDateString('en-CA'))){c++;d.setDate(d.getDate()-1)}$('streak').textContent=c;
-  $('hist').replaceChildren(...live().sort((a,b)=>b.id-a.id).slice(0,30).map(e=>{const r=el('div','','row item'),x=el('div'),del=el('button','Delete','alt sm');
-    x.append(el('div',e.note),el('div',e.date+' · '+n(e.moves.reduce((a,m)=>a+m[2],0)),'m'));
-    del.onclick=()=>{if(del.textContent==='Delete')return del.textContent='Sure?';e.del=true;store()};r.append(x,del);return r}));
+    if(g){
+      const p=el('progress');p.max=g;p.value=Math.max(0,t[b]);
+      const pct=Math.min(100,Math.floor(t[b]/g*100));
+      d.append(p,el('div',pct+'% of '+n(g)+' (Remaining: '+n(Math.max(0,g-t[b]))+')','m'));
+    }
+    return d;
+  }));
+
+  // Current month pills
+  const curMo=today().slice(0,7);
+  const mv=live().filter(e=>e.date.startsWith(curMo)).flatMap(e=>e.moves);
+  const sum=(i,v)=>n(mv.filter(m=>m[i]===v).reduce((a,m)=>a+m[2],0));
+  $('min').textContent=sum(0,'Income');
+  $('mout').textContent=sum(1,'Spent');
+
+  // Streak
+  const days=new Set(live().map(e=>e.date)),d=new Date();let c=0;
+  if(!days.has(d.toLocaleDateString('en-CA')))d.setDate(d.getDate()-1);
+  while(days.has(d.toLocaleDateString('en-CA'))){c++;d.setDate(d.getDate()-1)}
+  $('streak').textContent=c;
+
+  // History & Category Breakdown
+  const filterMo=$('f-mo').value||curMo;
+  const moEntries=live().filter(e=>e.date.startsWith(filterMo));
+  const spentEntries=moEntries.filter(e=>e.moves.some(m=>m[1]==='Spent'));
+  const totalSpentMo=spentEntries.reduce((a,e)=>a+e.moves.filter(m=>m[1]==='Spent').reduce((s,m)=>s+m[2],0),0);
+
+  if(totalSpentMo>0){
+    $('cat-summary').hidden=false;
+    $('cat-total').textContent=n(totalSpentMo);
+    const byCat={};
+    spentEntries.forEach(e=>{
+      const cat=e.cat||'Other';
+      const amt=e.moves.filter(m=>m[1]==='Spent').reduce((s,m)=>s+m[2],0);
+      byCat[cat]=(byCat[cat]||0)+amt;
+    });
+    $('cat-bar').replaceChildren(...Object.entries(byCat).sort((a,b)=>b[1]-a[1]).map(([cat,amt])=>{
+      const seg=el('div','','bar-seg');
+      seg.style.width=(amt/totalSpentMo*100)+'%';
+      seg.style.background=CAT_COLORS[cat]||'#929ba7';
+      return seg;
+    }));
+    $('cat-leg').replaceChildren(...Object.entries(byCat).sort((a,b)=>b[1]-a[1]).map(([cat,amt])=>{
+      const sp=el('span'),dot=el('i','','dot');
+      dot.style.background=CAT_COLORS[cat]||'#929ba7';
+      sp.append(dot,document.createTextNode(cat+': '+n(amt)));
+      return sp;
+    }));
+  }else{
+    $('cat-summary').hidden=true;
+  }
+
+  const sorted=[...moEntries].sort((a,b)=>b.date.localeCompare(a.date)||b.id-a.id);
+  $('hist').replaceChildren(...(sorted.length?sorted.map(e=>{
+    const r=el('div','','row item'),x=el('div'),act=el('div','','act');
+    const top=el('div');
+    if(e.cat&&e.moves.some(m=>m[1]==='Spent')) top.append(el('span',e.cat,'badge'));
+    top.append(document.createTextNode(e.note));
+    const amt=e.moves.reduce((a,m)=>a+m[2],0);
+    const route=e.moves.length>1?'Salary split':e.moves[0][0]+' → '+e.moves[0][1];
+    x.append(top,el('div',e.date+' · '+route+' · '+n(amt),'m'));
+
+    if(e.moves.length===1){
+      const ed=el('button','Edit','alt sm');
+      ed.onclick=()=>startEdit(e);
+      act.append(ed);
+    }
+    const del=el('button','Delete','alt sm');
+    del.onclick=()=>{if(del.textContent==='Delete')return del.textContent='Sure?';e.del=true;store()};
+    act.append(del);
+    r.append(x,act);return r;
+  }):[el('div','No entries for '+filterMo+'.','m')]));
 }
-function add(note,moves){D.entries.push({id:Date.now(),date:new Date().toLocaleDateString('en-CA'),note,moves});say('Saved.');store()}
-document.querySelectorAll('[data-k]').forEach(btn=>btn.onclick=()=>{kind=btn.dataset.k;document.querySelectorAll('[data-k]').forEach(x=>x.classList.toggle('on',x===btn));options()});
-$('add').onclick=()=>{const a=+$('amt').value,f=$('from').value,t=$('to').value;
+
+function addEntry(note,moves,dateStr,cat){
+  D.entries.push({id:Date.now(),date:dateStr||today(),note,moves,cat:cat||null});
+  say('Saved.');
+  store();
+}
+
+document.querySelectorAll('[data-k]').forEach(btn=>btn.onclick=()=>{
+  kind=btn.dataset.k;
+  document.querySelectorAll('[data-k]').forEach(x=>x.classList.toggle('on',x===btn));
+  options();
+});
+
+$('cancel-edit').onclick=()=>{resetForm();goScreen('log')};
+
+$('add').onclick=()=>{
+  const a=+$('amt').value,f=$('from').value,t=$('to').value,dt=$('dt').value||today();
   if(!(a>0))return say('Enter an amount above zero.');
   if(f===t)return say('Pick two different buckets.');
-  if(f!=='Income'&&bal()[f]<a)return say('Not enough money in '+f+'.');
-  add($('note').value.trim()||f+' → '+t,[[f,t,a]]);$('amt').value=$('note').value=''};
-$('pay').onclick=()=>{const note='Salary '+new Date().toLocaleDateString('en-CA').slice(0,7),left=S('salary')-PLAN.reduce((a,k)=>a+S(k),0);
-  if(!S('salary')||left<0)return say('Check your salary plan in Settings.');
+
+  // Temporarily ignore edited entry when checking bucket balance
+  const currentBalances=bal();
+  if(editId){
+    const old=D.entries.find(e=>e.id===editId);
+    if(old)old.moves.forEach(([of,oto,oa])=>{if(of in currentBalances)currentBalances[of]+=oa;if(oto in currentBalances)currentBalances[oto]-=oa});
+  }
+  if(f!=='Income'&&currentBalances[f]<a)return say('Not enough money in '+f+'.');
+
+  const noteText=$('note').value.trim()||(kind==='spend'?selCat:f+' → '+t);
+  const catVal=kind==='spend'?selCat:null;
+
+  if(editId){
+    const idx=D.entries.findIndex(e=>e.id===editId);
+    if(idx>-1){
+      D.entries[idx]={...D.entries[idx],date:dt,note:noteText,moves:[[f,t,a]],cat:catVal};
+      say('Updated.');
+      resetForm();
+      store();
+      goScreen('log');
+      return;
+    }
+  }
+  addEntry(noteText,[[f,t,a]],dt,catVal);
+  resetForm();
+};
+
+$('pay').onclick=()=>{
+  const note='Salary '+today().slice(0,7);
+  const allocated=PLAN.reduce((a,k)=>a+S(k),0);
+  const left=S('salary')-allocated;
+  if(!S('salary')||left<0)return say('Check your salary plan in Settings (allocations exceed salary).');
   if(live().some(e=>e.note===note))return say('Already recorded this month.');
-  add(note,[...PLAN.map(k=>['Income',k,S(k)]),['Income','Unallocated',left]].filter(m=>m[2]>0))};
-for(const k in F){const i=el('input');i.type='number';i.id='s_'+k;const l=el('label',F[k],'m');l.append(i);$('set').append(l)}
-function fill(){for(const k in F)$('s_'+k).value=D.set[k]??''}
-$('save').onclick=()=>{for(const k in F)D.set[k]=Math.max(0,+$('s_'+k).value||0);D.setAt=Date.now();say('Settings saved.');$('setbox').open=false;store()};
-$('exp').onclick=()=>{const a=el('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(D)],{type:'application/json'}));a.download='money-backup.json';a.click()};
-$('imp').onchange=async e=>{try{const v=JSON.parse(await e.target.files[0].text());if(!Array.isArray(v.entries))throw 0;D=v;fill();store()}catch(x){say('That is not a valid backup file.')}};
-if(URL_&&KEY_&&window.supabase){sb=supabase.createClient(URL_,KEY_);$('cloud').hidden=false;$('nocloud').hidden=true}
-$('login').onclick=async()=>{const {error}=await sb.auth.signInWithPassword({email:$('email').value,password:$('pw').value});if(error)return say(error.message);store()};
-document.querySelectorAll('[data-s]').forEach(b=>b.onclick=()=>{document.querySelectorAll('.screen').forEach(x=>x.classList.toggle('active',x.id===b.dataset.s));document.querySelectorAll('[data-s]').forEach(x=>x.classList.toggle('active',x===b));say('');scrollTo(0,0)});
-options();fill();draw();store();
+  addEntry(note,[...PLAN.map(k=>['Income',k,S(k)]),['Income','Unallocated',left]].filter(m=>m[2]>0),today(),null);
+};
+
+// Build Settings inputs + live allocation preview
+for(const k in F){
+  const i=el('input');i.type='number';i.id='s_'+k;
+  i.oninput=updatePlanCheck;
+  const l=el('label',F[k],'m');l.append(i);$('set').append(l);
+}
+function updatePlanCheck(){
+  const sal=+$('s_salary')?.value||0;
+  const alloc=PLAN.reduce((a,k)=>a+(+$('s_'+k)?.value||0),0);
+  const rem=sal-alloc;
+  const box=$('plan-check');
+  if(!sal){box.textContent='';return}
+  box.textContent=rem>=0
+    ? 'Auto-allocated: '+n(alloc)+' · Unallocated leftover: '+n(rem)
+    : 'Over-allocated by '+n(Math.abs(rem))+'!';
+  box.style.color=rem>=0?'var(--acc)':'var(--red)';
+}
+function fill(){for(const k in F)$('s_'+k).value=D.set[k]??'';updatePlanCheck()}
+$('save').onclick=()=>{
+  for(const k in F)D.set[k]=Math.max(0,+$('s_'+k).value||0);
+  D.setAt=Date.now();say('Settings saved.');$('setbox').open=false;store(true);
+};
+
+$('exp').onclick=()=>{
+  const a=el('a');
+  a.href=URL.createObjectURL(new Blob([JSON.stringify(D,null,2)],{type:'application/json'}));
+  a.download='coinquest-backup-'+today()+'.json';a.click();
+};
+$('imp').onchange=async e=>{
+  try{
+    const v=JSON.parse(await e.target.files[0].text());
+    if(!Array.isArray(v.entries))throw 0;
+    D=v;fill();store(true);say('Backup restored.');
+  }catch(x){say('That is not a valid backup file.')}
+};
+
+if(URL_&&KEY_&&window.supabase){
+  sb=supabase.createClient(URL_,KEY_);
+  $('cloud').hidden=false;
+  $('nocloud').hidden=true;
+  sb.auth.getSession().then(({data:{session}})=>updateAuthUI(session));
+}
+$('login').onclick=async()=>{
+  const {error}=await sb.auth.signInWithPassword({email:$('email').value,password:$('pw').value});
+  if(error)return say(error.message);
+  store(true);
+};
+$('logout').onclick=async()=>{
+  await sb.auth.signOut();
+  updateAuthUI(null);
+  say('Signed out.');
+};
+$('sync-now').onclick=()=>pushSync();
+
+document.querySelectorAll('[data-s]').forEach(b=>b.onclick=()=>{
+  if(b.dataset.s==='add-s'&&!editId)resetForm();
+  goScreen(b.dataset.s);
+});
+$('f-mo').value=today().slice(0,7);
+$('f-mo').onchange=()=>draw();
+$('dt').value=today();
+
+renderCats();options();fill();draw();store(true);
 </script></body></html>
->>>>>>> 019a5f94980ddf3d3da0c4e3d74834d37c7637fb
