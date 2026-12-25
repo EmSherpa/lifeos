@@ -1,4 +1,5 @@
 <!doctype html>
+<<<<<<< HEAD
 <html lang="en">
 <head>
 <meta charset="utf-8">
@@ -287,3 +288,124 @@ if('serviceWorker' in navigator && location.protocol !== 'file:'){navigator.serv
 </script>
 </body>
 </html>
+=======
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>My Money</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0b0d10;--card:#14181d;--field:#1b2027;--fg:#edf0f3;--mute:#929ba7;--line:#262d36;--acc:#3ddc97;--red:#ff7a7a;color-scheme:dark}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}html{scroll-behavior:smooth}
+body{margin:0;background:radial-gradient(ellipse at top,#12211d,var(--bg) 55%) fixed var(--bg);color:var(--fg);font:400 15px/1.5 Inter,system-ui,sans-serif}
+main{max-width:460px;margin:auto;padding:20px clamp(14px,4vw,22px) calc(110px + env(safe-area-inset-bottom))}a{color:var(--mute);text-decoration:none;font-size:13px}
+.screen{display:none}.screen.active{display:block;animation:in .35s cubic-bezier(.2,.8,.2,1)}
+@keyframes in{from{opacity:0;transform:translateY(10px)}}
+.title{font-size:20px;font-weight:700;margin:10px 0}h2{font-size:18px;margin:14px 0}
+.row{display:flex;justify-content:space-between;align-items:center;gap:10px}.m{color:var(--mute);font-size:13px}b{font-weight:600;font-variant-numeric:tabular-nums}
+section,details,.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px;margin:0 0 12px}
+.hero{background:linear-gradient(145deg,#173a2e,#14181d 75%);padding:26px 20px}.hero .m{letter-spacing:.04em}
+h1{font-size:clamp(30px,10vw,40px);margin:4px 0;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.pills{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:12px}.pills .card{margin:0;color:var(--mute);font-size:13px}.pills .card div{font-size:18px;font-weight:600;color:var(--acc)}.pills .out div{color:var(--red)}
+.item{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin-bottom:8px}
+#buckets>div{padding:10px 0;border-bottom:1px solid var(--line)}#buckets>div:last-child{border:0}
+input,select,button{font:inherit;width:100%;min-height:48px;padding:11px 14px;margin:5px 0;border-radius:12px;border:1px solid var(--line);background:var(--field);color:var(--fg);transition:transform .15s,background .2s,border-color .2s,color .2s}
+input:focus,select:focus{outline:0;border-color:var(--acc)}button:focus-visible{outline:2px solid var(--acc)}
+button{background:var(--acc);border:0;color:#062417;font-weight:600;cursor:pointer}button:active{transform:scale(.97)}
+button.alt{background:var(--field);color:var(--fg);border:1px solid var(--line)}button.on{border-color:var(--acc);color:var(--acc);background:#15291f}
+button.sm{width:auto;min-height:0;font-size:12px;padding:6px 12px}
+progress{appearance:none;width:100%;height:6px;border:0;border-radius:9px;overflow:hidden;background:var(--line)}progress::-webkit-progress-bar{background:var(--line)}progress::-webkit-progress-value{background:var(--acc);border-radius:9px;transition:width .5s}progress::-moz-progress-bar{background:var(--acc)}
+summary{font-weight:600;cursor:pointer}[hidden]{display:none}
+nav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:460px;display:flex;align-items:center;padding:6px 8px calc(6px + env(safe-area-inset-bottom));background:rgba(11,13,16,.82);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-top:1px solid var(--line)}
+nav button{flex:1;background:none;color:var(--mute);font-size:13px;margin:0;padding:8px 0}nav button.active{color:var(--acc);background:#15291f}
+nav .plus{flex:0 0 52px;height:52px;margin:0 8px;border-radius:16px;background:var(--acc);color:#062417;font-size:26px}nav .plus.active{background:var(--acc);color:#062417}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style></head><body><main>
+<a href="index.html">← Hub</a>
+<div class="row"><div class="title px">CoinQuest</div><div class="m"><span id="streak">0</span>-day streak</div></div>
+<div id="msg" class="m" role="status"></div>
+<div class="screen active" id="home">
+<section class="hero"><div class="px m">Total balance</div><h1 id="total"></h1><div id="hint" class="m"></div></section>
+<div class="pills"><div class="card">In this month<div id="min"></div></div><div class="card out">Spent<div id="mout"></div></div></div>
+<button id="pay">Record salary</button></div>
+<div class="screen" id="log"><h2>History</h2><div id="hist"></div></div>
+<div class="screen" id="add-s"><h2>New entry</h2><section>
+<div class="row"><button class="alt on" data-k="spend">Spent</button><button class="alt" data-k="in">Money in</button><button class="alt" data-k="move">Move</button></div>
+<input id="amt" type="number" inputmode="numeric" min="1" placeholder="Amount (NPR)" aria-label="Amount">
+<select id="from" aria-label="From"></select><select id="to" aria-label="To"></select>
+<input id="note" placeholder="What was it for? (optional)" aria-label="Note"><button id="add">Save</button></section></div>
+<div class="screen" id="goals"><h2>Goals</h2><section id="buckets"></section></div>
+<div class="screen" id="more"><h2>Settings</h2><details id="setbox"><summary>Settings: salary plan and goals</summary><div id="set"></div><button id="save">Save settings</button></details>
+<details><summary>Sync and backup</summary>
+<div id="cloud" hidden><input id="email" type="email" placeholder="Email" aria-label="Email"><input id="pw" type="password" placeholder="Password" aria-label="Password"><button id="login">Sign in and sync</button></div>
+<div id="nocloud" class="m">Saved on this device only. Add your Supabase keys in the code to sync.</div>
+<button id="exp" class="alt">Download backup</button><label class="m">Restore backup<input id="imp" type="file" accept=".json"></label></details>
+</div>
+</main>
+<nav><button class="active" data-s="home">Home</button><button data-s="log">History</button><button class="plus" data-s="add-s" aria-label="Add">+</button><button data-s="goals">Goals</button><button data-s="more">More</button></nav>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script>
+// Paste your Supabase project URL and anon (public) key. Never paste the service_role key.
+const URL_='https://hiuqvzvkjyaynlhiqlis.supabase.co', KEY_='sb_publishable_KYKiBNix0Als5Xf3x3uZwQ_OOb_9o_b';
+const B=['Everyday','MCA fee','Emergency','Education','Buffer','Unallocated'];
+const PLAN=['Everyday','Emergency','Education','Buffer'];
+const $=i=>document.getElementById(i), n=v=>'NPR '+v.toLocaleString('en-IN');
+const el=(t,x,c)=>{const e=document.createElement(t);e.textContent=x??'';if(c)e.className=c;return e};
+const F={salary:'Monthly salary',Everyday:'Plan: everyday',Emergency:'Plan: emergency',Education:'Plan: education',Buffer:'Plan: buffer',goal:'Emergency fund goal',fee:'MCA fee'};
+let D={entries:[],set:{},setAt:0}, sb=null, kind='spend';
+try{D=JSON.parse(localStorage.getItem('mymoney'))||D}catch(e){}
+const S=k=>+D.set[k]||0, say=t=>$('msg').textContent=t;
+const live=()=>D.entries.filter(e=>!e.del);
+function bal(){const t={};B.forEach(b=>t[b]=0);live().forEach(e=>e.moves.forEach(([f,to,a])=>{if(f in t)t[f]-=a;if(to in t)t[to]+=a}));return t}
+async function store(){
+  try{localStorage.setItem('mymoney',JSON.stringify(D))}catch(e){say('This browser is not saving data.')}
+  draw();
+  if(!sb)return;
+  const {data:{session}}=await sb.auth.getSession(); if(!session)return;
+  const r=await sb.from('money').select('data').maybeSingle(); if(r.error)return say('Sync failed. Saved on this device.');
+  if(r.data){const c=r.data.data,m=new Map(c.entries.map(e=>[e.id,e]));
+    D.entries.forEach(e=>{if(!m.get(e.id)?.del)m.set(e.id,e)});D.entries=[...m.values()];
+    if(c.setAt>D.setAt){D.set=c.set;D.setAt=c.setAt;fill()}}
+  const w=await sb.from('money').upsert({user_id:session.user.id,data:D});
+  localStorage.setItem('mymoney',JSON.stringify(D));draw();say(w.error?'Sync failed. Saved on this device.':'Synced.');
+}
+function options(){
+  const set=(id,list)=>{$(id).replaceChildren(...list.map(v=>el('option',v)))};
+  set('from',kind==='in'?['Income']:B); set('to',kind==='spend'?['Spent']:B);
+  if(kind==='move')$('to').value='Emergency';
+  $('from').hidden=kind==='in'; $('to').hidden=kind==='spend';
+}
+function draw(){
+  const t=bal(); $('total').textContent=n(B.reduce((a,b)=>a+t[b],0));
+  $('hint').textContent=S('salary')?'':'Start here: fill in Settings, then add your current balances with “Money in”.';
+  $('buckets').replaceChildren(...B.map(b=>{const d=el('div'),r=el('div','','row'),g=b==='Emergency'?S('goal'):b==='MCA fee'?S('fee'):0;
+    r.append(el('span',b),el('b',n(t[b])));d.append(r);
+    if(g){const p=el('progress');p.max=g;p.value=Math.max(0,t[b]);d.append(p,el('div',Math.floor(t[b]/g*100)+'% of '+n(g),'m'))}return d}));
+  const mo=new Date().toLocaleDateString('en-CA').slice(0,7),mv=live().filter(e=>e.date.startsWith(mo)).flatMap(e=>e.moves),sum=(i,v)=>n(mv.filter(m=>m[i]===v).reduce((a,m)=>a+m[2],0));
+  $('min').textContent=sum(0,'Income');$('mout').textContent=sum(1,'Spent');
+  const days=new Set(live().map(e=>e.date)),d=new Date();let c=0;if(!days.has(d.toLocaleDateString('en-CA')))d.setDate(d.getDate()-1);
+  while(days.has(d.toLocaleDateString('en-CA'))){c++;d.setDate(d.getDate()-1)}$('streak').textContent=c;
+  $('hist').replaceChildren(...live().sort((a,b)=>b.id-a.id).slice(0,30).map(e=>{const r=el('div','','row item'),x=el('div'),del=el('button','Delete','alt sm');
+    x.append(el('div',e.note),el('div',e.date+' · '+n(e.moves.reduce((a,m)=>a+m[2],0)),'m'));
+    del.onclick=()=>{if(del.textContent==='Delete')return del.textContent='Sure?';e.del=true;store()};r.append(x,del);return r}));
+}
+function add(note,moves){D.entries.push({id:Date.now(),date:new Date().toLocaleDateString('en-CA'),note,moves});say('Saved.');store()}
+document.querySelectorAll('[data-k]').forEach(btn=>btn.onclick=()=>{kind=btn.dataset.k;document.querySelectorAll('[data-k]').forEach(x=>x.classList.toggle('on',x===btn));options()});
+$('add').onclick=()=>{const a=+$('amt').value,f=$('from').value,t=$('to').value;
+  if(!(a>0))return say('Enter an amount above zero.');
+  if(f===t)return say('Pick two different buckets.');
+  if(f!=='Income'&&bal()[f]<a)return say('Not enough money in '+f+'.');
+  add($('note').value.trim()||f+' → '+t,[[f,t,a]]);$('amt').value=$('note').value=''};
+$('pay').onclick=()=>{const note='Salary '+new Date().toLocaleDateString('en-CA').slice(0,7),left=S('salary')-PLAN.reduce((a,k)=>a+S(k),0);
+  if(!S('salary')||left<0)return say('Check your salary plan in Settings.');
+  if(live().some(e=>e.note===note))return say('Already recorded this month.');
+  add(note,[...PLAN.map(k=>['Income',k,S(k)]),['Income','Unallocated',left]].filter(m=>m[2]>0))};
+for(const k in F){const i=el('input');i.type='number';i.id='s_'+k;const l=el('label',F[k],'m');l.append(i);$('set').append(l)}
+function fill(){for(const k in F)$('s_'+k).value=D.set[k]??''}
+$('save').onclick=()=>{for(const k in F)D.set[k]=Math.max(0,+$('s_'+k).value||0);D.setAt=Date.now();say('Settings saved.');$('setbox').open=false;store()};
+$('exp').onclick=()=>{const a=el('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(D)],{type:'application/json'}));a.download='money-backup.json';a.click()};
+$('imp').onchange=async e=>{try{const v=JSON.parse(await e.target.files[0].text());if(!Array.isArray(v.entries))throw 0;D=v;fill();store()}catch(x){say('That is not a valid backup file.')}};
+if(URL_&&KEY_&&window.supabase){sb=supabase.createClient(URL_,KEY_);$('cloud').hidden=false;$('nocloud').hidden=true}
+$('login').onclick=async()=>{const {error}=await sb.auth.signInWithPassword({email:$('email').value,password:$('pw').value});if(error)return say(error.message);store()};
+document.querySelectorAll('[data-s]').forEach(b=>b.onclick=()=>{document.querySelectorAll('.screen').forEach(x=>x.classList.toggle('active',x.id===b.dataset.s));document.querySelectorAll('[data-s]').forEach(x=>x.classList.toggle('active',x===b));say('');scrollTo(0,0)});
+options();fill();draw();store();
+</script></body></html>
+>>>>>>> 019a5f94980ddf3d3da0c4e3d74834d37c7637fb
